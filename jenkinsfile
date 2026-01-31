@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout Source Code') {
+            steps {
+                git branch: 'main',
+                    url:'https://github.com/sanjananalla-30/jenkins-Task2.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Build stage: No build required for static HTML'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                bat '''
+                echo Deploying application...
+                if not exist C:\\deploy mkdir C:\\deploy
+                copy index.html C:\\deploy\\index.html
+                '''
+            }
+        }
+    }
+}
